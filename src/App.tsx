@@ -4,6 +4,8 @@
 // We don't use a router library. With only two pages, one piece of state
 // ("which tab is active?") is enough and easier to follow.
 import { useState, type ReactNode } from 'react'
+import { t } from './i18n/t'
+import { PracticePage } from './pages/PracticePage'
 
 // A union type: `page` can only ever be one of these two strings.
 // TypeScript reports an error if we mistype one, e.g. 'calculater'.
@@ -18,25 +20,27 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-4xl items-center gap-6 px-4 py-3">
-          <h1 className="text-xl font-bold">SubnetLab</h1>
+          <h1 className="text-xl font-bold">{t('app.title')}</h1>
           <nav className="flex gap-2">
             <TabButton active={page === 'practice'} onClick={() => setPage('practice')}>
-              Practice
+              {t('nav.practice')}
             </TabButton>
             <TabButton active={page === 'calculator'} onClick={() => setPage('calculator')}>
-              Calculator
+              {t('nav.calculator')}
             </TabButton>
           </nav>
         </div>
       </header>
 
       <main className="mx-auto max-w-4xl px-4 py-8">
-        {/* Placeholders: the real pages arrive in Steps 3 and 4. */}
-        {page === 'practice' ? (
-          <p>Practice page coming in Step 3.</p>
-        ) : (
-          <p>Calculator page coming in Step 4.</p>
-        )}
+        {/* Both pages stay mounted and the inactive one is only hidden.
+            That way your current task isn't lost when you peek at the Calculator. */}
+        <div hidden={page !== 'practice'}>
+          <PracticePage />
+        </div>
+        <div hidden={page !== 'calculator'}>
+          <p>{t('calculator.placeholder')}</p>
+        </div>
       </main>
     </div>
   )

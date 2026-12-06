@@ -14,9 +14,11 @@ export default defineConfig({
     tailwindcss(), // generates only the Tailwind classes we actually use
   ],
   test: {
-    // 'jsdom' is a fake browser written in JavaScript, so React components
-    // can be rendered inside tests without opening a real browser.
-    environment: 'jsdom',
+    // Most tests are pure logic and run in plain Node, which starts fast.
+    // Component tests need a fake browser and ask for it with a comment on
+    // their first line: // @vitest-environment jsdom
+    // (jsdom is a browser written in JavaScript: React can render into it.)
+    environment: 'node',
     // Runs before every test file (adds matchers like toBeInTheDocument).
     setupFiles: ['./src/test/setup.ts'],
   },

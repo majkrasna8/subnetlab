@@ -4,7 +4,18 @@ A web app for learning IPv4 and IPv6 subnetting: practise with random tasks,
 check your answers, and see step-by-step explanations in binary.
 The interface will be available in English and Slovenian.
 
-> **Status:** Step 2 of 6. The subnetting library (`src/lib`) is done and tested; the pages are still placeholders.
+> **Status:** Step 3 of 6. The subnetting library and the Practice page work; the Calculator is still a placeholder.
+
+## Practice levels
+
+| Level  | Prefixes        | Questions                                                              |
+| ------ | --------------- | ---------------------------------------------------------------------- |
+| Easy   | /8, /16, /24    | network, broadcast, first host, last host                              |
+| Medium | /12 to /30      | the above, plus usable hosts, subnet mask, wildcard mask               |
+| Hard   | various         | equal split (subnet #n), VLSM, IPv6 network, IPv6 compress and expand  |
+
+A wrong answer shows the worked solution with the binary calculation.
+An answer that can't be read (e.g. `192.168.1`) doesn't count; you can try again.
 
 ## Running it
 
@@ -32,9 +43,9 @@ You need [Node.js](https://nodejs.org) (LTS). Then, in this folder:
 ```
 src/
   lib/          Pure TypeScript subnetting logic, no React. Easiest to test.   (Step 2)
-  practice/     Task generator and answer checker                              (Step 3)
+  practice/     Task generator, answer checker, explanation builder           (Step 3)
   progress/     Score and streak, saved to localStorage                       (Step 5)
-  i18n/         English and Slovenian texts                                    (Step 6)
+  i18n/         All UI texts (en.ts now, Slovenian in Step 6) and t()         (Steps 3, 6)
   components/   Reusable UI pieces (binary view, explanations, ...)
   pages/        Practice and Calculator pages                                  (Steps 3-4)
   test/         Test setup

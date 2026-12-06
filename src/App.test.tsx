@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // A "smoke test": it only checks that the app renders and the tabs switch.
 // It proves the test setup (Vitest + jsdom + Testing Library) works.
 import { describe, expect, it } from 'vitest'
@@ -17,6 +18,15 @@ describe('App', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Calculator' }))
     expect(screen.getByRole('button', { name: 'Calculator' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByText(/Calculator page/)).toBeInTheDocument()
+    expect(screen.getByText(/Calculator page/)).toBeVisible()
+  })
+
+  it('keeps the current practice task when switching tabs and back', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const question = screen.getByRole('textbox').closest('section')!.querySelector('p')!.textContent
+    await user.click(screen.getByRole('button', { name: 'Calculator' }))
+    await user.click(screen.getByRole('button', { name: 'Practice' }))
+    expect(screen.getByRole('textbox').closest('section')!.querySelector('p')!.textContent).toBe(question)
   })
 })

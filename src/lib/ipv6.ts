@@ -116,34 +116,38 @@ export function expandIPv6(value: bigint): string {
     .join(':')
 }
 
-/** Shortest canonical form (RFC 5952): 2001:db8::1 */
-export function compressIPv6(value: bigint): string {
-  const groups = groupsOf(value)
-
-  // Find the longest run of zero groups (rule 2).
-  let bestStart = -1
-  let bestLength = 0
+/**
+ * Finds the longest run of zero groups (compression rule 2).
+ * Returns where it starts (index 0-7) and how many groups it covers.
+ * On a tie the first run wins. { start: -1, length: 0 } means no zeros at all.
+ */
+export function longestZeroRun(groups: number[]): { start: number; length: number } {
+  let best = { start: -1, length: 0 }
   let i = 0
-  while (i < 8) {
+  while (i < groups.length) {
     if (groups[i] !== 0) {
       i++
       continue
     }
     const start = i
-    while (i < 8 && groups[i] === 0) i++
+    while (i < groups.length && groups[i] === 0) i++
     const length = i - start
-    if (length > bestLength) {
-      // strictly greater, so on a tie the first run wins
-      bestStart = start
-      bestLength = length
-    }
+    // strictly greater, so on a tie the first run wins
+    if (length > best.length) best = { start, length }
   }
+  return best
+}
+
+/** Shortest canonical form (RFC 5952): 2001:db8::1 */
+export function compressIPv6(value: bigint): string {
+  const groups = groupsOf(value)
+  const run = longestZeroRun(groups)
 
   const hex = groups.map((g) => g.toString(16)) // toString(16) drops leading zeros (rule 1)
-  if (bestLength < 2) return hex.join(':') // a single 0 group is not compressed
+  if (run.length < 2) return hex.join(':') // a single 0 group is not compressed
 
-  const before = hex.slice(0, bestStart).join(':')
-  const after = hex.slice(bestStart + bestLength).join(':')
+  const before = hex.slice(0, run.start).join(':')
+  const after = hex.slice(run.start + run.length).join(':')
   return `${before}::${after}`
 }
 
