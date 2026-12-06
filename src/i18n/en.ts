@@ -13,6 +13,12 @@ export const en = {
   'nav.practice': 'Practice',
   'nav.calculator': 'Calculator',
   'lang.label': 'Language',
+  'app.pageTitle': '{page} · SubnetLab',
+
+  // Page for an unknown address
+  'notFound.title': 'Page not found',
+  'notFound.text': "There's nothing at this address. It may have been mistyped or moved.",
+  'notFound.back': 'Go to Practice',
 
   // Calculator page
   'calc.inputLabel': 'IPv4 or IPv6 address with prefix',

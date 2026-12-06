@@ -123,3 +123,37 @@ fully in the browser. Phase B (accounts, teacher mode, payments) and Phase C
 
 A project's documentation is part of the project: it goes into git with the code
 and changes in the same commit as the code it describes.
+
+### A1: Pages with their own addresses (React Router)
+
+**Before:** one piece of state (`page = 'practice' | 'calculator'`) chose the page.
+It worked, but the URL never changed, so you couldn't bookmark the Calculator,
+share a link to it, or use the browser's Back button.
+
+**Now:** each page has a URL (`/practice`, `/calculator`), handled by
+[React Router](https://reactrouter.com) in [`App.tsx`](src/App.tsx).
+
+- **Client-side routing.** Clicking a `<Link>` does *not* ask the server for a new
+  page. The router changes the address bar with the browser's History API and React
+  re-renders. That's why switching pages is instant.
+- **`<Routes>` and `<Route>`** map URLs to components; the first matching route wins.
+  `path="*"` matches everything else, which gives the "Page not found" page.
+- **`<NavLink>`** knows whether it points at the current page and then sets
+  `aria-current="page"`, so screen readers say "current page". The same flag picks the style.
+- **`<Navigate replace>`** redirects. `replace` overwrites the history entry instead
+  of adding one, otherwise Back would land on `/` and redirect forward again.
+- **Router outside, app inside.** `main.tsx` wraps the app in `<BrowserRouter>`
+  (the real address bar). Tests wrap it in `<MemoryRouter initialEntries={['/calculator']}>`
+  instead, so each test can start at any URL without touching a real browser history.
+  Passing a dependency in from outside is the same trick as the seeded `rng` in Step 3.
+- **The server needs a fallback rule.** If you reload `/calculator`, the browser asks
+  the *server* for `/calculator`, but there is no such file, only `index.html`.
+  [`public/_redirects`](public/_redirects) tells Netlify: "for any path, send
+  `index.html`" (status 200, so it isn't a real redirect). Then React Router reads
+  the URL and shows the right page. The Vite dev server does this automatically.
+- **Page titles.** The tab title follows the page (`Calculator · SubnetLab`),
+  which helps you find tabs and is announced by screen readers.
+
+**Kept on purpose:** Practice and Calculator stay mounted and are only hidden, so an
+unanswered task survives a quick look at the Calculator. A normal route would unmount
+the page and lose its state.

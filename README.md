@@ -88,7 +88,7 @@ src/
   components/   Reusable UI pieces (binary view, explanations, ...)
   pages/        Practice and Calculator pages                                  (Steps 3-4)
   test/         Test setup
-  App.tsx       Header, tabs, and which page is shown
+  App.tsx       Header, navigation, and which page is shown for each URL
   main.tsx      Entry point: mounts <App /> into index.html
 ```
 

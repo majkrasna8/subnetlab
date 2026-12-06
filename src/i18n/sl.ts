@@ -20,6 +20,12 @@ export const sl: Record<MessageKey, string> = {
   'nav.practice': 'Vaje',
   'nav.calculator': 'Kalkulator',
   'lang.label': 'Jezik',
+  'app.pageTitle': '{page} · SubnetLab',
+
+  // Page for an unknown address
+  'notFound.title': 'Strani ni mogoče najti',
+  'notFound.text': 'Na tem naslovu ni ničesar. Morda je napačno vpisan ali pa je bila stran premaknjena.',
+  'notFound.back': 'Na vaje',
 
   // Calculator page
   'calc.inputLabel': 'Naslov IPv4 ali IPv6 s predpono',
