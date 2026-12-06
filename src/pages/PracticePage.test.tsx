@@ -105,7 +105,7 @@ describe('PracticePage score and streak', () => {
     await user.type(screen.getByRole('textbox', { name: 'Your answer' }), '0.0.0.0{Enter}')
     expect(stat('Streak')).toBe('0')
     expect(stat('Best streak')).toBe('2')
-    expect(stat('Accuracy')).toBe('67 %')
+    expect(stat('Accuracy')).toBe('67%')
     expect(screen.getByText('Your streak ended at 2.')).toBeInTheDocument()
   })
 

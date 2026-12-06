@@ -2,7 +2,7 @@
 // results calculated in binary, then the "split this network" tool.
 
 import { ipv4BinaryLines } from '../../calculator/calculate'
-import { formatNumber, t } from '../../i18n/t'
+import { useI18n } from '../../i18n/context'
 import { formatIPv4, type IPv4SubnetInfo } from '../../lib/ipv4'
 import { BinaryLines } from '../BinaryLines'
 import { Card, Note } from './Card'
@@ -10,6 +10,7 @@ import { Ipv4Splitter } from './Ipv4Splitter'
 import { ResultList } from './ResultList'
 
 export function Ipv4Details({ info }: { info: IPv4SubnetInfo }) {
+  const { t, formatNumber } = useI18n()
   const hostBits = 32 - info.prefix
   const binary = ipv4BinaryLines(info)
 
@@ -29,7 +30,7 @@ export function Ipv4Details({ info }: { info: IPv4SubnetInfo }) {
     {
       label: t('calc.totalAddresses'),
       value: formatNumber(info.totalAddresses),
-      note: t('calc.power', { exp: hostBits, value: formatNumber(info.totalAddresses) }),
+      note: t('calc.power', { exp: hostBits, value: info.totalAddresses }),
     },
     { label: t('calc.usableHosts'), value: formatNumber(info.usableHosts) },
   ]

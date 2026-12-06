@@ -6,9 +6,9 @@
 
 import { useState } from 'react'
 import { attempt, parseVlsmList } from '../../calculator/calculate'
-import { formatNumber, t } from '../../i18n/t'
+import { useI18n } from '../../i18n/context'
 import { formatIPv4, type IPv4SubnetInfo } from '../../lib/ipv4'
-import { splitEqual, vlsm } from '../../lib/ipv4-split'
+import { MAX_SUBNETS, splitEqual, vlsm } from '../../lib/ipv4-split'
 import { ErrorText } from './Card'
 
 /** More rows than this would make the page slow and unreadable. */
@@ -17,6 +17,7 @@ const MAX_ROWS = 256
 type Mode = 'equal' | 'vlsm'
 
 export function Ipv4Splitter({ info }: { info: IPv4SubnetInfo }) {
+  const { t } = useI18n()
   const [mode, setMode] = useState<Mode>('equal')
   const [countText, setCountText] = useState('4')
   // Small enough to fit the example network (192.168.10.77/26) on the first visit.
@@ -50,6 +51,7 @@ export function Ipv4Splitter({ info }: { info: IPv4SubnetInfo }) {
 }
 
 function EqualSplit(props: { info: IPv4SubnetInfo; countText: string; onChange: (text: string) => void }) {
+  const { t } = useI18n()
   const result = attempt(() => splitEqual(props.info.network, props.info.prefix, Number(props.countText)))
 
   return (
@@ -65,16 +67,16 @@ function EqualSplit(props: { info: IPv4SubnetInfo; countText: string; onChange: 
       </label>
 
       {'error' in result ? (
-        <ErrorText>{t(`error.${result.error}`)}</ErrorText>
+        <ErrorText>{t(`error.${result.error}`, { max: MAX_SUBNETS })}</ErrorText>
       ) : (
         <>
           <p className="mt-4">
             {t('calc.splitSummary', {
               bits: result.value.borrowedBits,
-              count: formatNumber(result.value.subnets.length),
+              count: result.value.subnets.length,
               prefix: result.value.newPrefix,
-              size: formatNumber(result.value.subnets[0].totalAddresses),
-              usable: formatNumber(result.value.subnets[0].usableHosts),
+              size: result.value.subnets[0].totalAddresses,
+              usable: result.value.subnets[0].usableHosts,
             })}
           </p>
           <SubnetTable
@@ -87,7 +89,7 @@ function EqualSplit(props: { info: IPv4SubnetInfo; countText: string; onChange: 
           />
           {result.value.subnets.length > MAX_ROWS && (
             <p className="mt-2 text-sm text-slate-500">
-              {t('calc.tableLimited', { shown: MAX_ROWS, total: formatNumber(result.value.subnets.length) })}
+              {t('calc.tableLimited', { shown: MAX_ROWS, total: result.value.subnets.length })}
             </p>
           )}
         </>
@@ -97,6 +99,7 @@ function EqualSplit(props: { info: IPv4SubnetInfo; countText: string; onChange: 
 }
 
 function VlsmSplit(props: { info: IPv4SubnetInfo; text: string; onChange: (text: string) => void }) {
+  const { t } = useI18n()
   const result = attempt(() => vlsm(props.info.network, props.info.prefix, parseVlsmList(props.text)))
 
   return (
@@ -111,7 +114,7 @@ function VlsmSplit(props: { info: IPv4SubnetInfo; text: string; onChange: (text:
       </label>
 
       {'error' in result ? (
-        <ErrorText>{t(`error.${result.error}`)}</ErrorText>
+        <ErrorText>{t(`error.${result.error}`, { max: MAX_SUBNETS })}</ErrorText>
       ) : (
         <>
           <SubnetTable
@@ -126,7 +129,7 @@ function VlsmSplit(props: { info: IPv4SubnetInfo; text: string; onChange: (text:
             vlsmColumns
           />
           <p className="mt-2 text-sm text-slate-600">
-            {t('calc.vlsmFree', { free: formatNumber(result.value.freeAddresses) })}
+            {t('calc.vlsmFree', { free: result.value.freeAddresses })}
           </p>
         </>
       )}
@@ -144,6 +147,7 @@ interface SubnetRow {
 
 /** The table used by both modes. VLSM adds "hosts needed" and "unused" columns. */
 function SubnetTable({ rows, firstHeader, vlsmColumns = false }: { rows: SubnetRow[]; firstHeader: string; vlsmColumns?: boolean }) {
+  const { t, formatNumber } = useI18n()
   const th = 'px-3 py-2 text-left font-medium text-slate-600'
   const td = 'px-3 py-1.5 whitespace-nowrap'
   return (

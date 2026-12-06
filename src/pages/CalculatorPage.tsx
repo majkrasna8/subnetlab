@@ -8,9 +8,11 @@ import { analyze } from '../calculator/calculate'
 import { ErrorText } from '../components/calculator/Card'
 import { Ipv4Details } from '../components/calculator/Ipv4Details'
 import { Ipv6Details } from '../components/calculator/Ipv6Details'
-import { t } from '../i18n/t'
+import { useI18n } from '../i18n/context'
+import { MAX_SUBNETS } from '../lib/ipv4-split'
 
 export function CalculatorPage() {
+  const { t } = useI18n()
   const [input, setInput] = useState('192.168.10.77/26')
   const analysis = analyze(input)
 
@@ -33,7 +35,7 @@ export function CalculatorPage() {
           {t('calc.inputHint')}
         </p>
         {/* Don't complain about an empty box: the user simply hasn't typed yet. */}
-        {analysis.kind === 'error' && input.trim() !== '' && <ErrorText>{t(`error.${analysis.code}`)}</ErrorText>}
+        {analysis.kind === 'error' && input.trim() !== '' && <ErrorText>{t(`error.${analysis.code}`, { max: MAX_SUBNETS })}</ErrorText>}
       </section>
 
       {analysis.kind === 'ipv4' && <Ipv4Details info={analysis.info} />}

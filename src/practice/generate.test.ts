@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { t } from '../i18n/t'
+import { LANGUAGES, translate } from '../i18n/translate'
 import { checkAnswer } from './check'
 import { KINDS_BY_LEVEL, generateTask } from './generate'
 import { seededRng } from './random'
@@ -42,11 +42,16 @@ describe('generateTask', () => {
       }
     })
 
-    it('fills in every placeholder in the question and the steps', () => {
+    it.each(LANGUAGES)('fills in every placeholder in the question and the steps (%s)', (lang) => {
       for (const task of tasks) {
-        const texts = [t(`q.${task.kind}`, task.question), ...task.steps.map((s) => t(`step.${s.key}`, s.params))]
+        const texts = [
+          translate(lang, `q.${task.kind}`, task.question),
+          ...task.steps.map((s) => translate(lang, `step.${s.key}`, s.params)),
+        ]
         for (const text of texts) {
-          expect(text, text).not.toMatch(/\{\w+\}/)
+          // No "{name}" left over, and no unresolved plural like "{n|one:...}" or a stray "#".
+          expect(text, text).not.toMatch(/\{\w+[|}]/)
+          expect(text, text).not.toMatch(/(^|\s)#(\s|$)/)
         }
       }
     })

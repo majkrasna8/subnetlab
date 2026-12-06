@@ -1,6 +1,6 @@
 // ProgressBar.tsx: score, streaks, accuracy, and a reset button.
 
-import { t } from '../i18n/t'
+import { useI18n } from '../i18n/context'
 import type { Level } from '../practice/types'
 import { accuracy, type Progress } from '../progress/progress'
 
@@ -12,6 +12,7 @@ interface Props {
 }
 
 export function ProgressBar({ progress, onReset }: Props) {
+  const { t, formatNumber } = useI18n()
   const total = accuracy(progress)
 
   function handleReset() {
@@ -22,17 +23,18 @@ export function ProgressBar({ progress, onReset }: Props) {
   return (
     <section aria-label={t('progress.title')} className="rounded-lg border border-slate-200 bg-white px-6 py-4 shadow-sm">
       <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
-        <Stat label={t('progress.score')} value={String(progress.score)} />
+        <Stat label={t('progress.score')} value={formatNumber(progress.score)} />
         <Stat
           label={t('progress.streak')}
-          value={String(progress.streak)}
+          value={formatNumber(progress.streak)}
           // Highlight a streak of 3 or more, a small reward for consistency.
           highlight={progress.streak >= 3}
         />
-        <Stat label={t('progress.best')} value={String(progress.bestStreak)} />
+        <Stat label={t('progress.best')} value={formatNumber(progress.bestStreak)} />
         <Stat
           label={t('progress.accuracy')}
-          value={total === null ? '–' : `${total} %`}
+          // English writes "80%", Slovenian "80 %", so even this comes from the dictionary.
+          value={total === null ? '–' : t('progress.percent', { value: total })}
           detail={t('progress.accuracyDetail', { correct: progress.correct, attempts: progress.attempts })}
         />
         <button

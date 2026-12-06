@@ -73,7 +73,7 @@ describe('CalculatorPage', () => {
     await user.clear(count)
     await user.type(count, '5')
 
-    expect(screen.getByText(/Borrow 3 bit\(s\): 8 subnets of \/27/)).toBeInTheDocument()
+    expect(screen.getByText(/Borrow 3 bits: 8 subnets of \/27/)).toBeInTheDocument()
     const rows = within(screen.getByRole('table', { name: 'Split this network' })).getAllByRole('row')
     expect(rows).toHaveLength(1 + 8) // header + 8 subnets
     expect(rows[2]).toHaveTextContent('192.168.1.32/27')
@@ -91,7 +91,7 @@ describe('CalculatorPage', () => {
     const rows = within(screen.getByRole('table', { name: 'Split this network' })).getAllByRole('row')
     expect(rows[1]).toHaveTextContent('B')
     expect(rows[1]).toHaveTextContent('192.168.1.0/25')
-    expect(screen.getByText('28 addresses of the network are still free.')).toBeInTheDocument()
+    expect(screen.getByText('Free addresses left in the network: 28.')).toBeInTheDocument()
 
     await user.clear(list)
     await user.type(list, '200, 100')

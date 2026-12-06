@@ -2,9 +2,28 @@
 
 A web app for learning IPv4 and IPv6 subnetting: practise with random tasks,
 check your answers, and see step-by-step explanations in binary.
-The interface will be available in English and Slovenian.
+The interface is available in Slovenian and English.
 
-> **Status:** Step 5 of 6. Library, Practice page with score and streak, and Calculator work.
+> **Status:** Version 1 complete (all 6 steps). Library, Practice page with score and streak,
+> Calculator, and Slovenian/English interface.
+
+## Languages
+
+Switch with the **SL | EN** buttons in the header. The first visit follows the browser's
+language (Slovenian browsers get Slovenian, everything else English); after that your
+choice is remembered (localStorage key `subnetlab.language`).
+
+All texts live in [`src/i18n/en.ts`](src/i18n/en.ts) and [`src/i18n/sl.ts`](src/i18n/sl.ts).
+TypeScript refuses to build if `sl.ts` is missing a key. Templates support:
+
+| Syntax                                              | Result                                      |
+| --------------------------------------------------- | ------------------------------------------- |
+| `{name}`                                            | the value; numbers formatted per language   |
+| `{n\|one:# bit\|two:# bita\|few:# biti\|other:# bitov}` | the plural form that fits `n` (`#` = the number) |
+
+Slovenian has four plural forms (1 bit, 2 bita, 3 biti, 5 bitov), chosen by the
+browser's built-in `Intl.PluralRules`. Numbers follow each language's rules:
+`4,094` / `65,536` in English, `4094` / `65.536` in Slovenian.
 
 ## Score and streak
 
@@ -65,7 +84,7 @@ src/
   practice/     Task generator, answer checker, explanation builder           (Step 3)
   calculator/   Reads the Calculator input, builds the binary breakdowns       (Step 4)
   progress/     Score and streak, saved to localStorage                       (Step 5)
-  i18n/         All UI texts (en.ts now, Slovenian in Step 6) and t()         (Steps 3, 6)
+  i18n/         Texts (en.ts, sl.ts), translate(), language context           (Steps 3, 6)
   components/   Reusable UI pieces (binary view, explanations, ...)
   pages/        Practice and Calculator pages                                  (Steps 3-4)
   test/         Test setup

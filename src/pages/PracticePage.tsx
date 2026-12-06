@@ -13,7 +13,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Explanation } from '../components/Explanation'
 import { ProgressBar } from '../components/ProgressBar'
-import { t } from '../i18n/t'
+import { useI18n } from '../i18n/context'
 import { checkAnswer, type CheckResult } from '../practice/check'
 import { generateTask } from '../practice/generate'
 import type { Rng } from '../practice/random'
@@ -32,6 +32,7 @@ interface Props {
 }
 
 export function PracticePage({ rng = Math.random, storage }: Props) {
+  const { t } = useI18n()
   const { progress, record, reset } = useProgress(storage)
   const [level, setLevel] = useState<Level>('easy')
   // Passing a function to useState means it runs only on the first render,

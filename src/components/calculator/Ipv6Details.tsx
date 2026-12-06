@@ -2,7 +2,7 @@
 // binary group by group, and the first /64 subnets.
 
 import { ipv6GroupLines } from '../../calculator/calculate'
-import { formatNumber, t } from '../../i18n/t'
+import { useI18n } from '../../i18n/context'
 import { compressIPv6, expandIPv6, splitIPv6, type IPv6SubnetInfo } from '../../lib/ipv6'
 import { BinaryLines } from '../BinaryLines'
 import { Card } from './Card'
@@ -12,6 +12,7 @@ import { ResultList, type ResultRow } from './ResultList'
 const SHOWN_64S = 8
 
 export function Ipv6Details({ info }: { info: IPv6SubnetInfo }) {
+  const { t, formatNumber } = useI18n()
   const hostBits = 128 - info.prefix
 
   const rows: ResultRow[] = [
@@ -28,7 +29,7 @@ export function Ipv6Details({ info }: { info: IPv6SubnetInfo }) {
     {
       label: t('calc.totalAddresses'),
       value: `2^${hostBits}`,
-      note: t('calc.power', { exp: hostBits, value: formatNumber(info.totalAddresses) }),
+      note: t('calc.power', { exp: hostBits, value: info.totalAddresses }),
     },
   ]
 
@@ -38,7 +39,7 @@ export function Ipv6Details({ info }: { info: IPv6SubnetInfo }) {
     rows.push({
       label: t('calc.subnets64'),
       value: formatNumber(split.total),
-      note: t('calc.power', { exp: 64 - info.prefix, value: formatNumber(split.total) }),
+      note: t('calc.power', { exp: 64 - info.prefix, value: split.total }),
     })
   }
 
@@ -62,7 +63,7 @@ export function Ipv6Details({ info }: { info: IPv6SubnetInfo }) {
           </ol>
           {split.total > BigInt(SHOWN_64S) && (
             <p className="mt-2 text-sm text-slate-500">
-              {t('calc.tableLimited', { shown: SHOWN_64S, total: formatNumber(split.total) })}
+              {t('calc.tableLimited', { shown: SHOWN_64S, total: split.total })}
             </p>
           )}
         </Card>

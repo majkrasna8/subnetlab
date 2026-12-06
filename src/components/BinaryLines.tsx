@@ -8,7 +8,7 @@
 // Network bits are blue and host bits are orange, so you can see exactly
 // where the prefix cuts the address. Also used on the Calculator page.
 
-import { t } from '../i18n/t'
+import { useI18n } from '../i18n/context'
 import type { BinaryLine } from '../practice/types'
 
 /** Colours each bit: the first `prefix` bits blue, the rest orange. Separators stay grey. */
@@ -40,6 +40,7 @@ function ColoredBits({ bits, prefix }: { bits: string; prefix?: number }) {
 
 /** Pass legend={false} when several tables are shown together and one legend is enough. */
 export function BinaryLines({ lines, legend = true }: { lines: BinaryLine[]; legend?: boolean }) {
+  const { t } = useI18n()
   const showLegend = legend && lines.some((line) => line.prefix !== undefined)
   return (
     <div className="mt-2 overflow-x-auto">
