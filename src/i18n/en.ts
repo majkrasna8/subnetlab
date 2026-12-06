@@ -88,6 +88,19 @@ export const en = {
   'practice.hideExplanation': 'Hide the solution',
   'practice.explanation': 'Step by step',
 
+  'practice.points': '+{points}',
+  'practice.streakLost': 'Your streak ended at {streak}.',
+
+  // Score and streak
+  'progress.title': 'Your progress',
+  'progress.score': 'Score',
+  'progress.streak': 'Streak',
+  'progress.best': 'Best streak',
+  'progress.accuracy': 'Accuracy',
+  'progress.accuracyDetail': '{correct} of {attempts} correct',
+  'progress.reset': 'Reset progress',
+  'progress.resetConfirm': 'Reset your score, streaks and accuracy? This cannot be undone.',
+
   // Expected answer formats (used in the placeholder and the "unreadable" message)
   'format.ipv4': 'an IPv4 address, e.g. 192.168.1.0',
   'format.number': 'a whole number, e.g. 62',

@@ -4,7 +4,16 @@ A web app for learning IPv4 and IPv6 subnetting: practise with random tasks,
 check your answers, and see step-by-step explanations in binary.
 The interface will be available in English and Slovenian.
 
-> **Status:** Step 4 of 6. The subnetting library, the Practice page and the Calculator work.
+> **Status:** Step 5 of 6. Library, Practice page with score and streak, and Calculator work.
+
+## Score and streak
+
+- Correct answers earn **1 point (Easy), 2 (Medium) or 3 (Hard)**.
+- The **streak** counts correct answers in a row; a wrong answer resets it. Your best streak is kept.
+- **Accuracy** is correct answers ÷ checked answers, also per level.
+- Unreadable answers (typos) and skipped tasks don't count.
+- Everything is saved in your browser's localStorage (key `subnetlab.progress.v1`),
+  so it survives closing the tab. "Reset progress" clears it.
 
 ## Calculator
 
