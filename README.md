@@ -4,7 +4,7 @@ A web app for learning IPv4 and IPv6 subnetting: practise with random tasks,
 check your answers, and see step-by-step explanations in binary.
 The interface will be available in English and Slovenian.
 
-> **Status:** Step 1 of 6, project setup. The pages are still placeholders.
+> **Status:** Step 2 of 6. The subnetting library (`src/lib`) is done and tested; the pages are still placeholders.
 
 ## Running it
 
