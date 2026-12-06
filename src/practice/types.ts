@@ -35,9 +35,22 @@ export type Params = Record<string, string | number>
  * One line of a binary calculation, e.g.
  *   address   11000000.10101000.00001010.01001101   192.168.10.77
  * Bits before `prefix` are drawn as network bits, the rest as host bits.
+ * Used by the Practice explanations and by the Calculator.
  */
 export interface BinaryLine {
-  label: 'address' | 'mask' | 'wildcard' | 'network' | 'broadcast' | 'subnet' | 'groupBefore' | 'groupAfter'
+  label:
+    | 'address'
+    | 'mask'
+    | 'wildcard'
+    | 'network'
+    | 'broadcast'
+    | 'subnet'
+    | 'firstHost'
+    | 'lastHost'
+    | 'group' // "group {n}", with labelParams { n }
+    | 'groupBefore'
+    | 'groupAfter'
+  labelParams?: Params // values for the label text, e.g. { n: 3 }
   op?: 'AND' | 'OR' // operator written in front of the line
   result?: boolean // draw a rule above it: this line is the result
   bits: string // binary digits, may contain '.' or ':' separators

@@ -18,7 +18,9 @@ describe('App', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Calculator' }))
     expect(screen.getByRole('button', { name: 'Calculator' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByText(/Calculator page/)).toBeVisible()
+    expect(screen.getByLabelText('IPv4 or IPv6 address with prefix')).toBeVisible()
+    // { hidden: true } also finds elements that are hidden; without it getByRole skips them.
+    expect(screen.getByRole('textbox', { name: 'Your answer', hidden: true })).not.toBeVisible()
   })
 
   it('keeps the current practice task when switching tabs and back', async () => {

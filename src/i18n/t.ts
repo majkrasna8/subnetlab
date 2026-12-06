@@ -16,3 +16,12 @@ export function t(key: MessageKey, params: Record<string, string | number> = {})
     name in params ? String(params[name]) : placeholder,
   )
 }
+
+/**
+ * Writes a big number with thousands separators: 18446744073709551616 ->
+ * "18,446,744,073,709,551,616". Works for normal numbers and BigInt.
+ * (Slovenian uses dots instead of commas; Step 6 switches the locale.)
+ */
+export function formatNumber(value: number | bigint): string {
+  return value.toLocaleString('en-US')
+}

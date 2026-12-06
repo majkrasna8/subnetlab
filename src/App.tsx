@@ -5,6 +5,7 @@
 // ("which tab is active?") is enough and easier to follow.
 import { useState, type ReactNode } from 'react'
 import { t } from './i18n/t'
+import { CalculatorPage } from './pages/CalculatorPage'
 import { PracticePage } from './pages/PracticePage'
 
 // A union type: `page` can only ever be one of these two strings.
@@ -39,7 +40,7 @@ export default function App() {
           <PracticePage />
         </div>
         <div hidden={page !== 'calculator'}>
-          <p>{t('calculator.placeholder')}</p>
+          <CalculatorPage />
         </div>
       </main>
     </div>

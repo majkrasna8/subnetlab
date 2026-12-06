@@ -38,8 +38,9 @@ function ColoredBits({ bits, prefix }: { bits: string; prefix?: number }) {
   )
 }
 
-export function BinaryLines({ lines }: { lines: BinaryLine[] }) {
-  const showLegend = lines.some((line) => line.prefix !== undefined)
+/** Pass legend={false} when several tables are shown together and one legend is enough. */
+export function BinaryLines({ lines, legend = true }: { lines: BinaryLine[]; legend?: boolean }) {
+  const showLegend = legend && lines.some((line) => line.prefix !== undefined)
   return (
     <div className="mt-2 overflow-x-auto">
       <table className="font-mono text-sm">
@@ -47,7 +48,7 @@ export function BinaryLines({ lines }: { lines: BinaryLine[] }) {
           {lines.map((line, i) => (
             <tr key={i} className={line.result ? 'border-t-2 border-slate-400' : ''}>
               <td className="pr-2 text-right text-slate-500">{line.op ?? ''}</td>
-              <td className="pr-3 text-slate-600">{t(`bin.${line.label}`)}</td>
+              <td className="pr-3 whitespace-nowrap text-slate-600">{t(`bin.${line.label}`, line.labelParams)}</td>
               <td className="pr-4 whitespace-nowrap">
                 <ColoredBits bits={line.bits} prefix={line.prefix} />
               </td>

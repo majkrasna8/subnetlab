@@ -4,7 +4,17 @@ A web app for learning IPv4 and IPv6 subnetting: practise with random tasks,
 check your answers, and see step-by-step explanations in binary.
 The interface will be available in English and Slovenian.
 
-> **Status:** Step 3 of 6. The subnetting library and the Practice page work; the Calculator is still a placeholder.
+> **Status:** Step 4 of 6. The subnetting library, the Practice page and the Calculator work.
+
+## Calculator
+
+Type an address with a prefix and every result appears while you type:
+`192.168.10.77/26`, `192.168.10.77/255.255.255.192`, `10.0.0.1 255.255.0.0` (Cisco style) or `2001:db8::1/64`.
+
+- **IPv4:** mask, wildcard, network, broadcast, host range and counts, the AND/OR calculation
+  in binary, and a tool to split the network into equal subnets or with VLSM (`Sales=50, IT=20`).
+- **IPv6:** compressed and expanded form, network, first/last address, address count,
+  each 16-bit group in binary with the prefix bits highlighted, and the first /64 subnets.
 
 ## Practice levels
 
@@ -44,6 +54,7 @@ You need [Node.js](https://nodejs.org) (LTS). Then, in this folder:
 src/
   lib/          Pure TypeScript subnetting logic, no React. Easiest to test.   (Step 2)
   practice/     Task generator, answer checker, explanation builder           (Step 3)
+  calculator/   Reads the Calculator input, builds the binary breakdowns       (Step 4)
   progress/     Score and streak, saved to localStorage                       (Step 5)
   i18n/         All UI texts (en.ts now, Slovenian in Step 6) and t()         (Steps 3, 6)
   components/   Reusable UI pieces (binary view, explanations, ...)
